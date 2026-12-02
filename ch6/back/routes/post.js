@@ -1,7 +1,7 @@
 const express = require('express');
 const multer = require('multer');
 const path = require('path');
-const AWS = require('aws-sdk');
+const { S3Client } = require('@aws-sdk/client-s3');
 const multerS3 = require('multer-s3');
 
 const db = require('../models');
@@ -9,15 +9,16 @@ const { isLoggedIn } = require('./middlewares');
 
 const router = express.Router();
 
-AWS.config.update({
+const accessKeyId = process.env.S3_ACCESS_KEY_ID;
+const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY;
+const s3 = new S3Client({
   region: 'ap-northeast-2',
-  accessKeyId: process.env.S3_ACCESS_KEY_ID,
-  secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  credentials: accessKeyId && secretAccessKey ? { accessKeyId, secretAccessKey } : undefined,
 });
 
 const upload = multer({
   storage: multerS3({
-    s3: new AWS.S3(),
+    s3,
     bucket: 'vue-nodebird',
     key(req, file, cb) {
       cb(null, `original/${Date.now()}${path.basename(file.originalname)}`)
