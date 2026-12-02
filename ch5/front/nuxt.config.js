@@ -1,20 +1,10 @@
-module.exports = {
-  head: {
-    title: 'NodeBird',
-  },
-  modules: [
-    '@nuxtjs/axios',
-  ],
-  buildModules: [
-    '@nuxtjs/vuetify',
-  ],
-  vuetify: {},
-  axios: {
-    browserBaseURL: 'http://localhost:3085',
-    baseURL: 'http://localhost:3085',
-    https: false,
-  },
-  server: {
-    port: 3081,
-  },
-};
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  srcDir: '.',
+  dir: { public: 'static' },
+  app: { head: { title: 'NodeBird' } },
+  devServer: { port: 3081 },
+  runtimeConfig: { public: { apiBase: 'http://localhost:3085' } },
+  css: ['vuetify/styles', '@mdi/font/css/materialdesignicons.css'],
+  build: { transpile: ['vuetify'] },
+});

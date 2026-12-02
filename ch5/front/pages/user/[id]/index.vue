@@ -17,9 +17,9 @@
 </template>
 
 <script>
-  import PostCard from '~/components/PostCard';
+  import PostCard from '~/components/PostCard.vue';
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       PostCard,
     },
@@ -36,7 +36,9 @@
         return this.$store.state.posts.mainPosts;
       },
     },
-    fetch({ store, params }) {
+    asyncData(app) {
+      const store = app.vueApp.config.globalProperties.$store;
+      const params = app.$router.currentRoute.value.params;
       return Promise.all([
         store.dispatch('posts/loadUserPosts', {
           userId: params.id,
@@ -50,7 +52,7 @@
     mounted() {
       window.addEventListener('scroll', this.onScroll);
     },
-    beforeDestroy() {
+    beforeUnmount() {
       window.removeEventListener('scroll', this.onScroll);
     },
     methods: {
@@ -63,7 +65,7 @@
         }
       },
     },
-  };
+  });
 </script>
 
 <style>

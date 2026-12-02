@@ -3,7 +3,7 @@
     <v-container>
       <v-card style="margin-bottom: 20px">
         <v-container>
-          <v-subheader>내 프로필</v-subheader>
+          <v-list-subheader>내 프로필</v-list-subheader>
           <v-form>
             <v-text-field
               label="닉네임"
@@ -15,13 +15,13 @@
       </v-card>
       <v-card style="margin-bottom: 20px">
         <v-container>
-          <v-subheader>팔로잉</v-subheader>
+          <v-list-subheader>팔로잉</v-list-subheader>
           <follow-list />
         </v-container>
       </v-card>
       <v-card style="margin-bottom: 20px">
         <v-container>
-          <v-subheader>팔로워</v-subheader>
+          <v-list-subheader>팔로워</v-list-subheader>
           <follow-list />
         </v-container>
       </v-card>
@@ -30,9 +30,9 @@
 </template>
 
 <script>
-  import FollowList from '~/components/FollowList';
+  import FollowList from '~/components/FollowList.vue';
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       FollowList,
     },
@@ -46,7 +46,7 @@
         title: '프로필',
       };
     },
-  };
+  });
 </script>
 
 <style>
