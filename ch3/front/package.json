@@ -5,7 +5,7 @@
   "main": "index.js",
   "dependencies": {
     "axios": "^1.21.1",
-    "nuxt": "^4.0.0",
+    "nuxt": "^4.7.1",
     "vue": "^3.5.0",
     "vuetify": "^3.10.0",
     "@mdi/font": "^7.4.47",
