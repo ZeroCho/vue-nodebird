@@ -55,8 +55,8 @@
           this.successMessages = '';
         }
       },
-      onSubmitForm() {
-        if (this.$refs.form.validate()) {
+      async onSubmitForm() {
+        if ((await this.$refs.form.validate()).valid) {
           this.$store.dispatch('posts/add', {
             content: this.content,
           })

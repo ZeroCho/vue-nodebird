@@ -1,0 +1,1 @@
+Set NODEBIRD_DOMAIN to the public hostname served by this frontend. Point its DNS to the server and allow inbound TCP ports 80 and 443. Install Caddy on the host. Start the Nuxt application with npm start, then run caddy run --config Caddyfile from this directory. Caddy issues and renews the certificate and forwards HTTPS requests to Nuxt on port 3081.

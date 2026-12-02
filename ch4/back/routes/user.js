@@ -66,12 +66,14 @@ router.post('/login', isNotLoggedIn, (req, res, next) => {
   })(req, res, next);
 });
 
-router.post('/logout', isLoggedIn, (req, res) => { // 실제 주소는 /user/logout
-  if (req.isAuthenticated()) {
-    req.logout();
-    req.session.destroy(); // 선택사항
-    return res.status(200).send('로그아웃 되었습니다.');
-  }
+router.post('/logout', isLoggedIn, (req, res, next) => {
+  req.logout(error => {
+    if (error) return next(error);
+    req.session.destroy(error => {
+      if (error) return next(error);
+      res.status(200).send('로그아웃 되었습니다.');
+    });
+  });
 });
 
 module.exports = router;

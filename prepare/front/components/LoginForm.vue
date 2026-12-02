@@ -69,8 +69,8 @@
       },
     },
     methods: {
-      onSubmitForm() {
-        if (this.$refs.form.validate()) {
+      async onSubmitForm() {
+        if ((await this.$refs.form.validate()).valid) {
           this.$store.dispatch('users/logIn', {
             userId: this.userId,
             password: this.password,

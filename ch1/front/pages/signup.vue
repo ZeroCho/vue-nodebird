@@ -3,7 +3,7 @@
     <v-container>
       <v-card>
         <v-container>
-          <v-subheader>회원가입</v-subheader>
+          <v-list-subheader>회원가입</v-list-subheader>
           <v-form ref="form" v-model="valid" @submit.prevent="onSubmitForm">
             <v-text-field
               v-model="email"
@@ -48,7 +48,7 @@
 </template>
 
 <script>
-  export default {
+  export default defineNuxtComponent({
     data() {
       return {
         valid: false,
@@ -74,8 +74,8 @@
       };
     },
     methods: {
-      onSubmitForm() {
-        if (this.$refs.form.validate()) {
+      async onSubmitForm() {
+        if ((await this.$refs.form.validate()).valid) {
           alert('회원가입 시도!');
         } else {
           alert('폼이 유효하지 않습니다.');
@@ -87,7 +87,7 @@
         title: '회원가입',
       };
     },
-  };
+  });
 </script>
 
 <style>

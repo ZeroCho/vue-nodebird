@@ -60,8 +60,8 @@
           this.hideDetails = false;
         }
       },
-      onSubmitForm() {
-        if (this.$refs.form.validate()) {
+      async onSubmitForm() {
+        if ((await this.$refs.form.validate()).valid) {
           const images = this.fakeImage ? [{ src: 'https://cdn.vuetifyjs.com/images/cards/desert.jpg' }]: [];
           this.$store.dispatch('posts/add', {
             id: Date.now(),

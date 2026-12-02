@@ -2,7 +2,7 @@
   <v-container>
     <v-card style="margin-bottom: 20px">
       <v-container>
-        <v-subheader>내 프로필</v-subheader>
+        <v-list-subheader>내 프로필</v-list-subheader>
         <v-form v-model="valid" @submit.prevent="onChangeNickname">
           <v-text-field
             v-model="nickname"
@@ -18,24 +18,28 @@
     </v-card>
     <v-card style="margin-bottom: 20px">
       <v-container>
-        <v-subheader>팔로잉</v-subheader>
+        <v-list-subheader>팔로잉</v-list-subheader>
         <follow-list :list="followingList" :on-remove-user="removeFollowing" />
-        <v-btn v-if="hasMoreFollowing" dark color="blue" style="width: 100%" @click="loadMoreFollowings" >더보기</v-btn>
+        <v-btn v-if="hasMoreFollowing" theme="dark" color="blue" style="width: 100%" @click="loadMoreFollowings" >더보기</v-btn>
       </v-container>
     </v-card>
     <v-card style="margin-bottom: 20px">
       <v-container>
-        <v-subheader>팔로워</v-subheader>
+        <v-list-subheader>팔로워</v-list-subheader>
         <follow-list :list="followerList" :on-remove-user="removeFollower" />
-        <v-btn v-if="hasMoreFollower" dark color="blue" style="width: 100%" @click="loadMoreFollowers" >더보기</v-btn>
+        <v-btn v-if="hasMoreFollower" theme="dark" color="blue" style="width: 100%" @click="loadMoreFollowers" >더보기</v-btn>
       </v-container>
     </v-card>
   </v-container>
 </template>
+<script setup>
+definePageMeta({ middleware: 'authenticated' });
+</script>
+
 <script>
   import FollowList from '../components/FollowList';
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       FollowList,
     },
@@ -62,7 +66,8 @@
         return this.$store.state.users.hasMoreFollower;
       },
     },
-    fetch({ store }) {
+    asyncData(app) {
+      const store = app.vueApp.config.globalProperties.$store;
       console.log('fetch');
       store.dispatch('users/loadFollowers', { offset: 0 });
       return store.dispatch('users/loadFollowings', { offset: 0 });
@@ -96,6 +101,6 @@
         title: '프로필 | NodeBird',
       };
     },
-    middleware: 'authenticated',
-  };
+
+  });
 </script>

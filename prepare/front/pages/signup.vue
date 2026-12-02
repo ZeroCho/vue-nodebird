@@ -2,7 +2,7 @@
   <v-container>
     <v-card>
       <v-container>
-        <v-subheader>회원가입</v-subheader>
+        <v-list-subheader>회원가입</v-list-subheader>
         <v-form ref="form" v-model="valid" @submit.prevent="onSubmitForm">
           <v-text-field
             v-model="userId"
@@ -44,8 +44,12 @@
     </v-card>
   </v-container>
 </template>
+<script setup>
+definePageMeta({ middleware: 'anonymous' });
+</script>
+
 <script>
-  export default {
+  export default defineNuxtComponent({
     data() {
       return {
         valid: false,
@@ -79,9 +83,8 @@
       }
     },
     methods: {
-      onSubmitForm() {
-        console.log(this, this.$refs.form.validate());
-        if (this.$refs.form.validate()) {
+      async onSubmitForm() {
+        if ((await this.$refs.form.validate()).valid) {
           this.$store.dispatch('users/signUp', {
             userId: this.userId,
             nickname: this.nickname,
@@ -100,8 +103,8 @@
         title: '회원가입 | NodeBird',
       };
     },
-    middleware: 'anonymous',
-  };
+
+  });
 </script>
 
 <style>

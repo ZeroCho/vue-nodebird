@@ -3,7 +3,7 @@
     <v-container>
       <v-card>
         <v-container>
-          <v-subheader>회원가입</v-subheader>
+          <v-list-subheader>회원가입</v-list-subheader>
           <v-form ref="form" v-model="valid" @submit.prevent="onSubmitForm">
             <v-text-field
               v-model="userId"
@@ -46,8 +46,12 @@
   </div>
 </template>
 
+<script setup>
+definePageMeta({ middleware: 'anonymous' });
+</script>
+
 <script>
-  export default {
+  export default defineNuxtComponent({
     data() {
       return {
         valid: false,
@@ -86,8 +90,8 @@
       }
     },
     methods: {
-      onSubmitForm() {
-        if (this.$refs.form.validate()) {
+      async onSubmitForm() {
+        if ((await this.$refs.form.validate()).valid) {
           this.$store.dispatch('users/signUp', {
             nickname: this.nickname,
             userId: this.userId,
@@ -109,8 +113,8 @@
         title: '회원가입',
       };
     },
-    middleware: 'anonymous',
-  };
+
+  });
 </script>
 
 <style>
