@@ -106,12 +106,14 @@ router.post('/login', (req, res, next) => {
   })(req, res, next);
 });
 
-router.post('/logout', (req, res) => { // 실제 주소는 /user/logout
-  if (req.isAuthenticated()) {
-    req.logout();
-    req.session.destroy(); // 선택사항
-    return res.status(200).send('로그아웃 되었습니다.');
-  }
+router.post('/logout', (req, res, next) => {
+  req.logout(error => {
+    if (error) return next(error);
+    req.session.destroy(error => {
+      if (error) return next(error);
+      res.status(200).send('로그아웃 되었습니다.');
+    });
+  });
 });
 
 router.get('/:id', async (req, res, next) => { // 남의 정보 가져오는 것 ex) /api/user/123
