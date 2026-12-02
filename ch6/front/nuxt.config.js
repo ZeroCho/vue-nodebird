@@ -1,5 +1,8 @@
-module.exports = {
-  head: {
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  srcDir: '.',
+  dir: { public: 'static' },
+  app: { head: {
     title: 'NodeBird',
     meta: [{
       charset: 'utf-8',
@@ -9,46 +12,22 @@ module.exports = {
     }, {
       'http-equiv': 'X-UA-Compatible', content: 'IE=edge',
     }, {
-      hid: 'desc', name: 'description', content: '제로초의 NodeBird SNS',
+      key: 'desc', name: 'description', content: '제로초의 NodeBird SNS',
     }, {
-      hid: 'ogtitle', name: 'og:title', content: 'NodeBird',
+      key: 'ogtitle', name: 'og:title', content: 'NodeBird',
     }, {
-      hid: 'ogdesc', name: 'og:description', content: '제로초의 NodeBird SNS',
+      key: 'ogdesc', name: 'og:description', content: '제로초의 NodeBird SNS',
     }, {
-      hid: 'ogtype', property: 'og:type', content: 'website',
+      key: 'ogtype', property: 'og:type', content: 'website',
     }, {
-      hid: 'ogimage', property: 'og:image', content: 'https://vue.nodebird.com/vue-nodebird.png',
+      key: 'ogimage', property: 'og:image', content: 'https://vue.nodebird.com/vue-nodebird.png',
     }, {
-      hid: 'ogurl', property: 'og:url', content: 'https://vue.nodebird.com',
+      key: 'ogurl', property: 'og:url', content: 'https://vue.nodebird.com',
     }],
     link: [{ rel: 'shortcut icon', href: '/vue-nodebird.png' }],
-  },
-  modules: [
-    '@nuxtjs/axios',
-  ],
-  buildModules: [
-    '@nuxtjs/vuetify',
-    '@nuxtjs/moment',
-  ],
-  moment: {
-    locales: ['ko'],
-  },
-  build: {
-    analyze: false,
-    extend(config, { isClient, isServer, isDev }) {
-      if (isServer && !isDev) {
-        config.devtool = 'hidden-source-map';
-      }
-      console.log('webpack', config, isServer, isClient);
-    },
-  },
-  vuetify: {},
-  axios: {
-    browserBaseURL: process.env.NODE_ENV === 'production' ? 'https://api.nodebird.com/api' : 'http://localhost:3085',
-    baseURL: process.env.NODE_ENV === 'production' ? 'https://api.nodebird.com/api' : 'http://localhost:3085',
-    https: false,
-  },
-  server: {
-    port: process.env.PORT || 3081,
-  },
-};
+  } },
+  devServer: { port: 3081 },
+  runtimeConfig: { public: { apiBase: process.env.NODE_ENV === 'production' ? 'https://api.nodebird.com/api' : 'http://localhost:3085' } },
+  css: ['vuetify/styles', '@mdi/font/css/materialdesignicons.css'],
+  build: { transpile: ['vuetify'] },
+});

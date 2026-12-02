@@ -10,10 +10,9 @@
     </v-card-title>
     <v-card-text>
       <div>
-        <template v-for="(node, i) in nodes">
+        <template v-for="(node, i) in nodes" :key="i">
           <nuxt-link
             v-if="node.startsWith('#')"
-            :key="i"
             :to="`/hashtag/${node.slice(1)}`"
             style="color: deepskyblue"
           >
@@ -28,7 +27,7 @@
 </template>
 
 <script>
-  import PostImages from './PostImages';
+  import PostImages from './PostImages.vue';
 
   export default {
     components: {

@@ -8,10 +8,10 @@
 </template>
 
 <script>
-  import PostCard from '~/components/PostCard';
-  import PostForm from '~/components/PostForm';
+  import PostCard from '~/components/PostCard.vue';
+  import PostForm from '~/components/PostForm.vue';
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       PostCard,
       PostForm,
@@ -32,13 +32,14 @@
         return this.$store.state.posts.hasMorePost;
       }
     },
-    fetch({ store }) {
+    asyncData(app) {
+      const store = app.vueApp.config.globalProperties.$store;
       return store.dispatch('posts/loadPosts', { reset: true });
     },
     mounted() {
       window.addEventListener('scroll', this.onScroll);
     },
-    beforeDestroy() {
+    beforeUnmount() {
       window.removeEventListener('scroll', this.onScroll);
     },
     methods: {
@@ -51,7 +52,7 @@
         }
       },
     },
-  };
+  });
 </script>
 
 <style>

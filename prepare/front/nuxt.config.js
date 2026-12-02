@@ -1,5 +1,8 @@
-module.exports = {
-  head: {
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  srcDir: '.',
+  dir: { public: 'static' },
+  app: { head: {
     title: 'NodeBird',
     meta: [{
       charset: 'UTF-8',
@@ -22,30 +25,9 @@ module.exports = {
     link: [
       { rel: 'shortcut icon', href: '/vue-nodebird.png' },
     ],
-  },
-  modules: [
-    '@nuxtjs/axios',
-  ],
-  buildModules: [
-    '@nuxtjs/vuetify',
-    '@nuxtjs/moment',
-  ],
-  vuetify: {},
-  moment: {
-    locales: ['ko'],
-  },
-  build: {
-    analyze: false,
-    extend(config, { isClient }) {
-      console.log('webpack', config);
-    },
-  },
-  axios: {
-    browserBaseURL: 'https://api.nodebird.com/api',
-    baseURL: 'https://api.nodebird.com/api',
-    https: false,
-  },
-  server: {
-    port: process.env.PORT || 3081,
-  },
-};
+  } },
+  devServer: { port: 3081 },
+  runtimeConfig: { public: { apiBase: process.env.NODE_ENV === 'production' ? 'https://api.nodebird.com/api' : 'http://localhost:3085' } },
+  css: ['vuetify/styles', '@mdi/font/css/materialdesignicons.css'],
+  build: { transpile: ['vuetify'] },
+});

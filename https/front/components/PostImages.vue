@@ -45,7 +45,7 @@
 </template>
 
 <script>
-  import ImageZoom from './ImageZoom';
+  import ImageZoom from './ImageZoom.vue';
 
   export default {
     components: { ImageZoom },

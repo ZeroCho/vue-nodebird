@@ -1,5 +1,4 @@
-export default function ({ store, redirect }) {
-  if (!store.state.users.me) {
-    return redirect('/')
-  }
-}
+export default defineNuxtRouteMiddleware(() => {
+  const store = useNuxtApp().vueApp.config.globalProperties.$store;
+  if (!store.state.users.me) return navigateTo('/');
+});

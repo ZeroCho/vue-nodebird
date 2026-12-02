@@ -8,9 +8,9 @@
 </template>
 
 <script>
-  import PostCard from '~/components/PostCard';
+  import PostCard from '~/components/PostCard.vue';
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       PostCard,
     },
@@ -19,7 +19,9 @@
         return this.$store.state.posts.mainPosts.find(v => v.id === parseInt(this.$route.params.id, 10));
       },
     },
-    fetch({ store, params }) {
+    asyncData(app) {
+      const store = app.vueApp.config.globalProperties.$store;
+      const params = app.$router.currentRoute.value.params;
       return store.dispatch('posts/loadPost', params.id);
     },
     head() {
@@ -38,7 +40,7 @@
         }],
       };
     }
-  };
+  });
 </script>
 
 <style>
