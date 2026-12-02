@@ -15,8 +15,8 @@
     "express": "^4.17.1",
     "express-session": "^1.16.2",
     "morgan": "^1.9.1",
-    "multer": "^1.4.2",
-    "mysql2": "^1.6.5",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.0",
     "passport": "^0.4.0",
     "passport-local": "^1.0.0",
     "sequelize": "^5.16.0"
