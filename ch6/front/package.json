@@ -28,5 +28,10 @@
     "lint": "eslint --ext .js,.vue components layouts pages"
   },
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "overrides": {
+    "minimatch@>=7 <11.0.8": "^11.0.8",
+    "tar@>=7 <8.0.2": "^8.0.2",
+    "ws@>=8 <8.23.0": "^8.23.0"
+  }
 }
